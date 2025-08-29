@@ -1,0 +1,26 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int lengthOfLongestSubstring(string s) {
+    vector<int> lastIndex(256, -1);  // store last seen index of characters
+    int maxLen = 0;
+    int left = 0; // left pointer of sliding window
+
+    for (int right = 0; right < s.length(); right++) {
+        if (lastIndex[s[right]] >= left) {
+            // character is repeated, move left pointer
+            left = lastIndex[s[right]] + 1;
+        }
+        lastIndex[s[right]] = right;  // update last seen index
+        maxLen = max(maxLen, right - left + 1);
+    }
+
+    return maxLen;
+}
+
+int main() {
+    string s = "abcabcbb";
+    cout << "Length of longest substring without repeating characters: "
+         << lengthOfLongestSubstring(s) << endl;
+    return 0;
+}
